@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Resume Tailor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <header>
+    <div class="logo">⚡ ResumAI</div>
+    <nav>
+      <a href="#tailor" class="nav-link active">Tailor Resume</a>
+      <a href="#cover" class="nav-link">Cover Letter</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-tag">AI-Powered</div>
+      <h1>Land Your <span class="accent">Dream Job</span><br/>With a Perfect Resume</h1>
+      <p class="subtitle">Paste your resume & job description — AI tailors everything instantly</p>
+    </section>
+
+    <div class="app-grid" id="tailor">
+      <!-- Left: Inputs -->
+      <div class="card input-card">
+        <div class="card-header">
+          <span class="step-badge">01</span>
+          <h2>Job Description</h2>
+        </div>
+        <textarea id="jobDesc" placeholder="Paste the full job description here...&#10;&#10;Example:&#10;We are looking for a Senior React Developer with 5+ years experience in TypeScript, Node.js, and AWS..."></textarea>
+
+        <div class="divider"></div>
+
+        <div class="card-header">
+          <span class="step-badge">02</span>
+          <h2>Your Resume</h2>
+        </div>
+        <textarea id="resumeText" placeholder="Paste your current resume here...&#10;&#10;Include your experience, skills, education, and achievements..."></textarea>
+
+        <button class="btn-primary" id="tailorBtn" onclick="tailorResume()">
+          <span class="btn-icon">✦</span>
+          Tailor My Resume
+        </button>
+      </div>
+
+      <!-- Right: Output -->
+      <div class="card output-card">
+        <div class="output-tabs">
+          <button class="tab active" onclick="switchTab('resume')">Tailored Resume</button>
+          <button class="tab" onclick="switchTab('cover')">Cover Letter</button>
+          <button class="tab" onclick="switchTab('tips')">AI Tips</button>
+        </div>
+
+        <div id="tab-resume" class="tab-content active">
+          <div id="resumeOutput" class="output-area">
+            <div class="placeholder-state">
+              <div class="placeholder-icon">📄</div>
+              <p>Your tailored resume will appear here</p>
+              <small>Fill in both fields and click "Tailor My Resume"</small>
+            </div>
+          </div>
+          <div class="output-actions" id="resumeActions" style="display:none">
+            <button class="btn-secondary" onclick="copyOutput('resumeOutput')">📋 Copy</button>
+            <button class="btn-secondary" onclick="downloadOutput('resumeOutput', 'tailored-resume.txt')">⬇ Download</button>
+          </div>
+        </div>
+
+        <div id="tab-cover" class="tab-content">
+          <div class="card-header inner">
+            <span class="step-badge">03</span>
+            <h2>Generate Cover Letter</h2>
+          </div>
+          <input type="text" id="applicantName" placeholder="Your Full Name" class="text-input"/>
+          <input type="text" id="companyName" placeholder="Company Name" class="text-input"/>
+          <input type="text" id="positionName" placeholder="Position Applying For" class="text-input"/>
+          <button class="btn-primary" onclick="generateCoverLetter()">
+            <span class="btn-icon">✉</span>
+            Generate Cover Letter
+          </button>
+          <div id="coverOutput" class="output-area" style="margin-top:1rem">
+            <div class="placeholder-state">
+              <div class="placeholder-icon">✉️</div>
+              <p>Cover letter will appear here</p>
+            </div>
+          </div>
+          <div class="output-actions" id="coverActions" style="display:none">
+            <button class="btn-secondary" onclick="copyOutput('coverOutput')">📋 Copy</button>
+            <button class="btn-secondary" onclick="downloadOutput('coverOutput', 'cover-letter.txt')">⬇ Download</button>
+          </div>
+        </div>
+
+        <div id="tab-tips" class="tab-content">
+          <div id="tipsOutput" class="output-area">
+            <div class="placeholder-state">
+              <div class="placeholder-icon">💡</div>
+              <p>AI improvement tips will appear here after tailoring</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="loadingOverlay" class="loading-overlay" style="display:none">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <p id="loadingText">AI is analyzing your resume...</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
